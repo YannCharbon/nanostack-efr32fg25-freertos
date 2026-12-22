@@ -1,8 +1,8 @@
 /*
- * Compile-time configuration shared by the BR and RN images. Mirrors the
- * emulator's examples/wsbrd.conf / wsnode.conf, except the PHY: NA / class 1 /
- * mode 1b, which is what the generated rail_config.c (BRD4270B, 902-928 MHz)
- * implements. Any value can be overridden with -D at configure time, e.g.
+ * Compile-time configuration shared by the BR, RN and LFN images. Mirrors the
+ * emulator's examples/wsbrd.conf / wsnode.conf, except the PHY, which follows
+ * the build's FW_REGION and FW_PHY_MODE (default: EU, class 1, mode 1a; see
+ * below). Any value can be overridden with -D at configure time, e.g.
  *   cmake --preset fw -DAPP_EXTRA_DEFS="APP_NETWORK_NAME=\"lab\""
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -50,7 +50,7 @@
 #endif
 
 /* Allowed channel range (Wi-SUN channel numbers, inclusive). Default: the
- * whole NA/1b plan, 0..128. Asynchronous frames (PAN advertisement /
+ * whole plan of the PHY (NA/1b: 0..128). Asynchronous frames (PAN advertisement /
  * configuration and their solicits) are swept over every allowed channel:
  * with 129 channels at 50 kbit/s one sweep keeps the radio busy ~2-3 s, during
  * which the node neither receives on its unicast channel nor sends unicast.

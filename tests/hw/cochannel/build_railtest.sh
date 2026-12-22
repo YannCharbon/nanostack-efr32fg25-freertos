@@ -6,6 +6,8 @@
 #   mode3  : PHY_WISUN_FAN_1v1_863MHz_Plan33_2FSK_3_EU  (150 kbit/s, h = 0.5, 35 ch x 200 kHz)
 #   mode1a : PHY_WISUN_FAN_1v1_863MHz_Plan32_2FSK_1a_EU (50 kbit/s, h = 0.5; the radioconf of
 #            the firmware's brd4271a target, channels 256..324 x 100 kHz grid)
+#   mode5  : PHY_WISUN_FAN_1v1_867MHz_Plan43_2FSK_5_SG  (300 kbit/s, h = 0.5; the radioconf in
+#            sdk/gen/brd4271a-mode5, which holds this file only and is used only here)
 # Output: <out dir>/<mode>/build/debug/rail_soc_railtest.s37
 #
 # One change to RAILtest (a copy of app_main.c, the SDK is not touched):
